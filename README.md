@@ -113,6 +113,25 @@ dataset sizes may be rounded.
 Image Data Resource (IDR)
 https://idr.openmicroscopy.org/about/studies.html
 
+## Phase 3: SQLite Database Integration
+
+The cleaned microscopy dataset is imported into a SQLite
+database for structured storage and future analysis.
+
+### Database Details
+
+- Database: `microscopy.db`
+- Table: `microscopy_datasets`
+- Source: `microscopy_cleaned.csv`
+
+### Run the Data Pipeline
+
+1. Run `python clean_data.py` to clean and transform the data.
+2. Run `python database.py` to import the cleaned data into SQLite.
+
+The database script verifies the number of imported records
+and replaces the existing table to prevent duplicate imports.
+
 ## Author
 
 Erin Moore | Rinnyssance
