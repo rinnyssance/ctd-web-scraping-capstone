@@ -52,7 +52,7 @@ class CapstoneTests(unittest.TestCase):
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(app.title[0].value, "Microscopy Resource Explorer")
         self.assertEqual(app.metric[0].value, "217")
-        charts = app.get("arrow_vega_lite_chart")
+        charts = (app.get("vega_lite_chart") or app.get("arrow_vega_lite_chart"))
         self.assertEqual(len(charts), 3)
         # Compare actual chart data, rather than chart IDs or headings.
         before = [
@@ -64,7 +64,7 @@ class CapstoneTests(unittest.TestCase):
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(app.metric[0].value, "41")
         self.assertTrue((app.dataframe[0].value.dimension_t > 1).all())
-        charts = app.get("arrow_vega_lite_chart")
+        charts = (app.get("vega_lite_chart") or app.get("arrow_vega_lite_chart"))
         self.assertEqual(len(charts), 3)
         after = [
             tuple(dataset.data.data for dataset in chart.proto.datasets)
@@ -96,7 +96,7 @@ class CapstoneTests(unittest.TestCase):
         app = AppTest.from_file(str(isolated / "dashboard.py")).run(timeout=30)
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(app.metric[0].value, "217")
-        self.assertEqual(len(app.get("arrow_vega_lite_chart")), 3)
+        self.assertEqual(len((app.get("vega_lite_chart") or app.get("arrow_vega_lite_chart"))), 3)
 
 
 if __name__ == "__main__":

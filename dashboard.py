@@ -62,7 +62,7 @@ st.altair_chart(
         y=alt.Y("study_id:N", sort="-x", title="Dataset identifier"),
         tooltip=["study_id", "size_tb", "image_count"],
     ).properties(height=300),
-    use_container_width=True,
+    width="stretch",
 )
 
 st.subheader("Datasets with the most reported images")
@@ -73,7 +73,7 @@ st.altair_chart(
         y=alt.Y("study_id:N", sort="-x", title="Dataset identifier"),
         tooltip=["study_id", "image_count", "size_tb"],
     ).properties(height=300),
-    use_container_width=True,
+    width="stretch",
 )
 
 st.subheader("Reported image count and storage")
@@ -83,8 +83,8 @@ st.altair_chart(
         y=alt.Y("size_tb:Q", title="Reported storage (TB)"),
         tooltip=["study_id", "image_count", "size_tb", "dimension_t"],
     ).properties(height=300),
-    use_container_width=True,
+    width="stretch",
 )
 st.caption("Hover over a chart mark for metadata. Counts and sizes describe dataset resources.")
 st.subheader("Matching dataset metadata")
-st.dataframe(filtered, hide_index=True, use_container_width=True)
+st.dataframe(filtered, hide_index=True, width="stretch")
