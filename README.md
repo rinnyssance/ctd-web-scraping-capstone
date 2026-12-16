@@ -1,7 +1,7 @@
 # Microscopy Resource Explorer
 
-A scientific data discovery tool for exploring
-publicly available microscopy datasets.
+A Streamlit dashboard for exploring publicly available microscopy dataset
+metadata from Image Data Resource (IDR), stored in SQLite.
 
 ## Purpose
 
@@ -26,7 +26,7 @@ https://idr.openmicroscopy.org/
 ### Requirements
 
 - Python 3.12 (the version used for verification)
-- Google Chrome
+- Google Chrome (only needed to refresh the source data)
 - Git
 
 ### Installation
@@ -34,7 +34,7 @@ https://idr.openmicroscopy.org/
 Clone the repository:
 
 ```bash
-git clone --branch assignment11 https://github.com/rinnyssance/ctd-web-scraping-capstone.git
+git clone --branch codex/assignment11-capstone-review https://github.com/rinnyssance/ctd-web-scraping-capstone.git
 cd ctd-web-scraping-capstone
 ```
 
@@ -102,8 +102,8 @@ scripts again afterward.
 
 ## Development Roadmap
 
-- Phase 1: Web scraping and data cleaning
-- Phase 2: Database development
+- Phase 1: Web scraping
+- Phase 2: Data cleaning and transformation
 - Phase 3: SQLite integration
 - Phase 4: Interactive Streamlit dashboard
 
@@ -178,6 +178,11 @@ The screenshot shows the committed metadata snapshot with all datasets selected.
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+Verified with Python 3.12 on a GitHub-hosted Ubuntu runner.
+The application was also launched using `streamlit run dashboard.py` and
+checked in Chromium, including the dropdown and all three rendered charts.
+The screenshot above was captured from that running application.
 
 These checks rebuild the database from the committed raw CSV in a temporary
 folder, check repeatable imports, run the dashboard through Streamlit AppTest,
