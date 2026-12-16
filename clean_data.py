@@ -105,7 +105,7 @@ print(
 )
 
 # Identify datasets with multiple time points
-time_series = df[df["dimension_t"] > 1]
+multiple_time_points = df[df["dimension_t"] > 1]
 
-print("\nPotential time-series datasets:")
-print(len(time_series))
+print("\nDataset records with multiple reported time points:")
+print(len(multiple_time_points))
