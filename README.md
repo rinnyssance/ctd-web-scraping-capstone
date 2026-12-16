@@ -21,6 +21,51 @@ https://idr.openmicroscopy.org/
 - SQLite
 - Streamlit
 
+## Setup and Installation
+
+### Requirements
+
+- Python 3
+- Google Chrome
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/rinnyssance/ctd-web-scraping-capstone.git
+cd ctd-web-scraping-capstone
+```
+
+Install the required Python packages:
+
+```bash
+python -m pip install selenium webdriver-manager pandas
+```
+
+### Running the Project
+
+Run the web scraper:
+
+```bash
+python scrape.py
+```
+
+This generates `microscopy_raw.csv`.
+
+Next, run the data cleaning and validation script:
+
+```bash
+python clean_data.py
+```
+
+This generates `microscopy_cleaned.csv` and displays
+summary statistics and validation results.
+
+An internet connection is required for web scraping.
+
+
 ## Development Roadmap
 
 - Phase 1: Web scraping and data cleaning
